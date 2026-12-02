@@ -1,0 +1,42 @@
+name: ProofGate Check
+description: >-
+  Fail-closed ProofGate release check. Installs Python 3.12, runs the
+  deterministic gates, and appends the Markdown SHA-256 receipt to the
+  GitHub job summary.
+author: SanFire (OPC) Private Limited
+branding:
+  icon: shield
+  color: gray-dark
+
+inputs:
+  config:
+    description: Path to proofgate.json, relative to the caller workspace.
+    required: true
+    default: proofgate.json
+  receipt:
+    description: Path to write the SHA-256 receipt JSON.
+    required: true
+    default: proofgate-receipt.json
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install ProofGate
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -m pip install --disable-pip-version-check "${{ github.action_path }}"
+
+    - name: Run ProofGate check
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -m proofgate check \
+          --config "${{ inputs.config }}" \
+          --receipt "${{ inputs.receipt }}" \
+          --markdown >> "$GITHUB_STEP_SUMMARY"

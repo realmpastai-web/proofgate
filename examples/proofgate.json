@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "root": "..",
+  "seal_paths": ["proofgate/"],
+  "gates": [
+    {
+      "id": "leak-guard",
+      "type": "leak_guard",
+      "paths": ["proofgate/"]
+    },
+    {
+      "id": "py-compile",
+      "type": "command",
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "proofgate/__init__.py",
+        "proofgate/config.py",
+        "proofgate/gates.py",
+        "proofgate/receipt.py",
+        "proofgate/cli.py",
+        "proofgate/mcp_server.py"
+      ],
+      "timeout": 120,
+      "expected_exit": 0
+    }
+  ]
+}

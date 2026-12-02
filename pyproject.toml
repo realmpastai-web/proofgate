@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofgate"
+version = "0.1.0"
+description = "Open-source fail-closed release gate, deterministic eval runner, and SHA-256 tamper-evident audit receipt engine for AI agents and CI/CD."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+  { name = "SanFire (OPC) Private Limited", email = "santhoshmadhava@sanfire.in" }
+]
+keywords = ["ai-agents", "evals", "ci-cd", "mcp", "release-gate", "verification", "audit-receipt", "guardrails"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+proofgate = "proofgate.cli:main"
+
+[project.urls]
+Homepage = "https://sanfire.in/proof.html"
+Repository = "https://github.com/realmpastai-web/proofgate"
+Issues = "https://github.com/realmpastai-web/proofgate/issues"
+
+[tool.setuptools.packages.find]
+include = ["proofgate*"]
