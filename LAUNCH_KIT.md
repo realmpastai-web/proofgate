@@ -1,6 +1,6 @@
 # ProofGate launch kit
 
-Clean-room copy for Show HN, X (`@QuantBit_Realm`), and LinkedIn. No secrets. SanFire team size is stated as 47-person.
+Clean-room copy for Show HN, X (`@QuantBit_Realm`), and LinkedIn. No secrets. Never mention company headcount in public GitHub or OSS posts.
 
 Repository: https://github.com/realmpastai-web/proofgate  
 Product: https://sanfire.in/proof.html
@@ -19,7 +19,7 @@ There is no model API key and no network call inside the check. `python3 -m proo
 
 The same engine exposes a native stdio MCP server (`proofgate_check`, `proofgate_verify_receipt`, `proofgate_init`) for Antigravity, Claude Code, Grok Build, and Cursor, plus a drop-in GitHub Action that appends the Markdown receipt to the job summary.
 
-The core is AGPL-3.0. Hosted PR dashboards, compliance receipt archival, and a managed QA desk from SanFire (a 47-person company) sit in separate commercial `/ee` modules.
+The core is AGPL-3.0. Hosted PR dashboards, compliance receipt archival, and a managed QA desk from SanFire sit in separate commercial `/ee` modules.
 
 Code: https://github.com/realmpastai-web/proofgate  
 Product: https://sanfire.in/proof.html
@@ -59,7 +59,7 @@ https://github.com/realmpastai-web/proofgate
 **Post 5**
 
 ```
-AGPL-3.0 core you can self-host forever. Hosted dashboards, compliance vaults, and managed golden evals live in /ee, backed by SanFire's 47-person QA team.
+AGPL-3.0 core you can self-host forever. Hosted dashboards, compliance vaults, and managed golden evals live in /ee, backed by SanFire Engineering.
 Code: https://github.com/realmpastai-web/proofgate
 Product: https://sanfire.in/proof.html
 ```
@@ -72,7 +72,7 @@ When AI coding agents ship PRs fast, "tests passed" is not enough—a single unv
 
 It runs locally as a CLI, as a drop-in GitHub Action writing a Markdown receipt into your PR job summary, and as a native stdio MCP server (`proofgate_check`, `proofgate_verify_receipt`, `proofgate_init`) for Antigravity, Claude Code, Grok Build, and Cursor.
 
-We built this at SanFire (OPC) Private Limited (47-person engineering & QA operation). The engine is AGPL-3.0 so any team can self-host it free forever; ProofGate Cloud (hosted PR dashboard, SSO, 7-year compliance receipt vault) and our managed golden-dataset QA desk live in `/ee`.
+We built this at SanFire (OPC) Private Limited. The engine is AGPL-3.0 so any team can self-host it free forever; ProofGate Cloud (hosted PR dashboard, SSO, 7-year compliance receipt vault) and our managed golden-dataset QA desk live in `/ee`.
 
 Code: https://github.com/realmpastai-web/proofgate  
 Product: https://sanfire.in/proof.html
