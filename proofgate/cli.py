@@ -13,8 +13,19 @@ def _print_json(payload: dict) -> None:
 
 def _cmd_init(args: argparse.Namespace) -> int:
     from proofgate.config import create_default_config
+    from proofgate.templates import list_templates
 
-    destination = create_default_config(args.target, filename=args.filename)
+    if getattr(args, "list_templates", False):
+        for name in list_templates():
+            sys.stdout.write(name + "\n")
+        return 0
+    try:
+        destination = create_default_config(
+            args.target, filename=args.filename, template=args.template
+        )
+    except ValueError as exc:
+        sys.stderr.write(f"error: {exc}\n")
+        return 1
     sys.stdout.write(str(destination) + "\n")
     return 0
 
@@ -59,6 +70,16 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     return 0 if report.get("valid") is True and report.get("code_untweaked") is True else 1
 
 
+def _cmd_badge(args: argparse.Namespace) -> int:
+    from proofgate.badge import write_badge_svg
+
+    _written, summary = write_badge_svg(
+        args.receipt, args.out, base_dir=args.base_dir, label=args.label
+    )
+    _print_json(summary)
+    return 0 if summary.get("certified") is True else 1
+
+
 def _cmd_mcp(_args: argparse.Namespace) -> int:
     from proofgate.mcp_server import serve_stdio
 
@@ -72,6 +93,16 @@ def build_parser() -> argparse.ArgumentParser:
     init_p = sub.add_parser("init", help="Write a starter proofgate.json")
     init_p.add_argument("--target", default=".", help="Directory that receives the config")
     init_p.add_argument("--filename", default="proofgate.json")
+    init_p.add_argument(
+        "--template",
+        default="default",
+        help="Named config template (default, ai-eval, healthcare-hipaa, ci-security)",
+    )
+    init_p.add_argument(
+        "--list-templates",
+        action="store_true",
+        help="Print available starter template names and exit",
+    )
     init_p.set_defaults(func=_cmd_init)
 
     check_p = sub.add_parser("check", help="Run gates and optionally write a receipt")
@@ -85,6 +116,13 @@ def build_parser() -> argparse.ArgumentParser:
     verify_p.add_argument("receipt", help="Receipt JSON path")
     verify_p.add_argument("--base-dir", default=None, help="Root used to resolve sealed paths")
     verify_p.set_defaults(func=_cmd_verify)
+
+    badge_p = sub.add_parser("badge", help="Verify a receipt and write a deterministic SVG status badge")
+    badge_p.add_argument("receipt", help="Receipt JSON path")
+    badge_p.add_argument("--out", default="proofgate-badge.svg", help="Output SVG file path")
+    badge_p.add_argument("--base-dir", default=None, help="Root used to resolve sealed paths")
+    badge_p.add_argument("--label", default="ProofGate", help="Left-hand SVG badge label")
+    badge_p.set_defaults(func=_cmd_badge)
 
     mcp_p = sub.add_parser("mcp", help="Serve the MCP stdio server")
     mcp_p.set_defaults(func=_cmd_mcp)

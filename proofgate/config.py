@@ -40,13 +40,25 @@ DEFAULT_CONFIG: dict = {
 }
 
 
-def create_default_config(target_dir: str | Path, filename: str = "proofgate.json") -> Path:
-    """Write a starter config and return its path. Overwrites an existing file."""
+def create_default_config(
+    target_dir: str | Path,
+    filename: str = "proofgate.json",
+    template: str = "default",
+) -> Path:
+    """Write a starter config and return its path. Overwrites an existing file.
+
+    ``template`` defaults to ``default`` (same document as ``DEFAULT_CONFIG``).
+    Unknown template names raise ValueError before any file is written.
+    """
+    # Local import keeps config importable while templates reuse DEFAULT_CONFIG.
+    from proofgate.templates import get_template
+
+    document = get_template(template)
     directory = Path(target_dir)
     directory.mkdir(parents=True, exist_ok=True)
     destination = directory / filename
     destination.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(DEFAULT_CONFIG, indent=2, sort_keys=False) + "\n"
+    payload = json.dumps(document, indent=2, sort_keys=False) + "\n"
     destination.write_text(payload, encoding="utf-8")
     return destination
 

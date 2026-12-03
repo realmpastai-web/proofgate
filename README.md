@@ -9,16 +9,18 @@ Built by [SanFire (OPC) Private Limited](https://sanfire.in/proof.html). **Inter
 ```bash
 git clone https://github.com/realmpastai-web/proofgate.git
 cd proofgate
+python3 -m proofgate init --template ai-eval   # or: default, healthcare-hipaa, ci-security
 python3 -m proofgate check --config examples/proofgate.json --receipt receipt.json --markdown
+python3 -m proofgate badge receipt.json --out proofgate-badge.svg
 ```
 
-Exit code `0` means every gate passed and `receipt.json` matches what just ran. Any other exit code blocks the release. Re-check a stored receipt:
+Exit code `0` means every gate passed and `receipt.json` matches what just ran. Any other exit code blocks the release. `proofgate badge` re-verifies the receipt and sealed bytes before emitting a deterministic flat SVG (`CERTIFIED <sha8>` green or `BLOCKED`/`TAMPERED` red). Re-check a stored receipt directly:
 
 ```bash
 python3 -m proofgate verify receipt.json
 ```
 
-Write a starter config from an MCP client (`proofgate_init`) or drop `proofgate.json` in the repo and point `--config` at it. No API keys. No network calls inside the gate.
+List starter templates with `python3 -m proofgate init --list-templates` (`default`, `ai-eval`, `healthcare-hipaa`, `ci-security`), or write a starter config from an MCP client (`proofgate_init`). No API keys. No network calls inside the gate.
 
 ## Four fail-closed gates + SHA-256 code sealing
 

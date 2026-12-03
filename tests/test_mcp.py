@@ -34,7 +34,7 @@ class McpProtocolTest(unittest.TestCase):
         response = self.mcp.handle_request(_rpc("initialize", 7, {"protocolVersion": "2024-11-05"}))
         self.assertEqual(response["id"], 7)
         self.assertEqual(response["result"]["protocolVersion"], "2024-11-05")
-        self.assertEqual(response["result"]["serverInfo"], {"name": "proofgate", "version": "0.2.0"})
+        self.assertEqual(response["result"]["serverInfo"], {"name": "proofgate", "version": "0.3.0"})
         self.assertEqual(response["result"]["capabilities"], {"tools": {}})
 
     def test_ping(self):
