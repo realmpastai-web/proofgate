@@ -2,7 +2,7 @@
 
 **Stop shipping AI changes you cannot re-prove.** ProofGate is the open-source release gate for agent and eval pipelines: four deterministic, fail-closed checks and a SHA-256 receipt you can verify later. The core is Python 3.10+ stdlib, AGPL-3.0, and local. Closed eval platforms that charge about $30K/yr sell the same job as a seat. ProofGate keeps the decision, the artifacts, and the hash on your machine and in your CI log.
 
-Built by [SanFire (OPC) Private Limited](https://sanfire.in/proof.html), a 47-person company. Product page: [sanfire.in/proof.html](https://sanfire.in/proof.html). Source: [github.com/realmpastai-web/proofgate](https://github.com/realmpastai-web/proofgate).
+Built by [SanFire (OPC) Private Limited](https://sanfire.in/proof.html), a 47-person company. Live proof & managed QA tiers: [sanfire.in/proof.html](https://sanfire.in/proof.html). Source: [github.com/realmpastai-web/proofgate](https://github.com/realmpastai-web/proofgate).
 
 ## 60-second quickstart
 
@@ -86,7 +86,7 @@ Use this server block in Antigravity, Claude Code, Grok Build, or Cursor:
 
 Install the package (`pip install -e .` from this repo) so `python3 -m proofgate.mcp_server` resolves. Set `cwd` to the project whose `proofgate.json` the agent should check.
 
-## GitHub Action
+## GitHub Action (+ SARIF v2.1.0 Code Scanning)
 
 ```yaml
 name: Release gate
@@ -97,19 +97,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: realmpastai-web/proofgate@v0.1.0
+      - uses: realmpastai-web/proofgate@v0.2.0
         with:
           config: proofgate.json
           receipt: proofgate-receipt.json
+          sarif: proofgate.sarif # optional: upload via github/codeql-action/upload-sarif@v3
 ```
 
 The composite action installs Python 3.12, installs this package, runs:
 
 ```bash
-python -m proofgate check --config proofgate.json --receipt proofgate-receipt.json --markdown
+python -m proofgate check --config proofgate.json --receipt proofgate-receipt.json --sarif proofgate.sarif --markdown
 ```
 
-and appends that Markdown to `$GITHUB_STEP_SUMMARY`. A failed gate fails the job.
+and appends that Markdown to `$GITHUB_STEP_SUMMARY`. Passing `--sarif` exports a valid **SARIF v2.1.0** report (pinning exact redacted file + line locations for `leak_guard` and modified paths for `diff_scope`) ready for GitHub Code Scanning. A failed gate fails the job.
 
 This repository's own CI (`.github/workflows/ci.yml`) runs `unittest` and dogfoods `python3 -m proofgate check --config examples/proofgate.json`.
 
@@ -124,7 +125,7 @@ The engine in this repository outside `/ee` is [AGPL-3.0-or-later](LICENSE). Fil
 | Team | $249/mo | `/ee` commercial | SSO/SAML, RBAC, 7-year receipt archive, multi-reviewer sign-off |
 | Managed QA | $2,500+/mo | `/ee` commercial | Dedicated deployment, SLA, and SanFire's 47-person Cleaner + Confirmer QA desk for custom golden suites |
 
-Details and contact: [sanfire.in/proof.html](https://sanfire.in/proof.html) · `santhoshmadhava@sanfire.in`.
+Cloud Early Access and Managed Eval Sprint intake: [sanfire.in/proof.html](https://sanfire.in/proof.html) · [sanfire.in/contact.html](https://sanfire.in/contact.html) · `reachus@sanfire.in`.
 
 ## Development
 

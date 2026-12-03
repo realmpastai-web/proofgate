@@ -10,8 +10,10 @@ import json
 import sys
 from typing import Any, TextIO
 
+from proofgate import __version__
+
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "proofgate", "version": "0.1.0"}
+SERVER_INFO = {"name": "proofgate", "version": __version__}
 
 TOOL_CHECK = "proofgate_check"
 TOOL_VERIFY = "proofgate_verify_receipt"

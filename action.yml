@@ -17,6 +17,10 @@ inputs:
     description: Path to write the SHA-256 receipt JSON.
     required: true
     default: proofgate-receipt.json
+  sarif:
+    description: Optional path to write a SARIF v2.1.0 report for GitHub Code Scanning.
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -36,7 +40,8 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        python -m proofgate check \
-          --config "${{ inputs.config }}" \
-          --receipt "${{ inputs.receipt }}" \
-          --markdown >> "$GITHUB_STEP_SUMMARY"
+        ARGS=(--config "${{ inputs.config }}" --receipt "${{ inputs.receipt }}" --markdown)
+        if [ -n "${{ inputs.sarif }}" ]; then
+          ARGS+=(--sarif "${{ inputs.sarif }}")
+        fi
+        python -m proofgate check "${ARGS[@]}" >> "$GITHUB_STEP_SUMMARY"

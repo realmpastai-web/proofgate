@@ -443,10 +443,17 @@ def _unquote_git(value: str) -> str:
     return value
 
 
+def _norm_rel(raw: str) -> str:
+    cleaned = str(raw).replace("\\", "/")
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    return cleaned.lstrip("/")
+
+
 def _path_forbidden(rel: str, patterns: list[str]) -> bool:
-    normal = rel.replace("\\", "/").lstrip("./")
+    normal = _norm_rel(rel)
     for pattern in patterns:
-        rule = str(pattern).replace("\\", "/").lstrip("./")
+        rule = _norm_rel(pattern)
         if rule == "":
             continue
         if fnmatch.fnmatch(normal, rule) or fnmatch.fnmatch(Path(normal).name, rule):
@@ -472,7 +479,7 @@ def _run_diff_scope(spec: dict, root: Path) -> tuple[bool, str, dict]:
         listed = spec.get("files")
         if not isinstance(listed, list) or not all(isinstance(item, str) for item in listed):
             return False, "files must be a list of strings", {"reason": "bad_files"}
-        changed = [item.replace("\\", "/").lstrip("./") for item in listed]
+        changed = [_norm_rel(item) for item in listed]
         source = "explicit"
     else:
         try:

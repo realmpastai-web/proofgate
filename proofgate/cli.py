@@ -22,8 +22,11 @@ def _cmd_init(args: argparse.Namespace) -> int:
 def _cmd_check(args: argparse.Namespace) -> int:
     from proofgate.gates import run_check
     from proofgate.receipt import render_markdown
+    from proofgate.sarif import write_sarif
 
     result = run_check(args.config, receipt_path=args.receipt)
+    if args.sarif:
+        write_sarif(result, args.sarif)
     if args.markdown:
         sys.stdout.write(render_markdown(result))
     else:
@@ -72,8 +75,9 @@ def build_parser() -> argparse.ArgumentParser:
     init_p.set_defaults(func=_cmd_init)
 
     check_p = sub.add_parser("check", help="Run gates and optionally write a receipt")
-    check_p.add_argument("--config", required=True, help="Path to proofgate.json")
+    check_p.add_argument("--config", default="proofgate.json", help="Path to proofgate.json (default: proofgate.json)")
     check_p.add_argument("--receipt", default=None, help="Where to write the receipt JSON")
+    check_p.add_argument("--sarif", default=None, help="Optional path to write a SARIF v2.1.0 report")
     check_p.add_argument("--markdown", action="store_true", help="Print a markdown summary")
     check_p.set_defaults(func=_cmd_check)
 

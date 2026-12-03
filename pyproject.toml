@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proofgate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source fail-closed release gate, deterministic eval runner, and SHA-256 tamper-evident audit receipt engine for AI agents and CI/CD."
 readme = "README.md"
 requires-python = ">=3.10"
