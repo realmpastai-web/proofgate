@@ -12,7 +12,7 @@ from proofgate import __version__
 
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 SARIF_VERSION = "2.1.0"
-INFO_URI = "https://sanfire.in/proof.html"
+INFO_URI = "https://sanfire.in/proofgate"
 
 _RULE_CATALOG: dict[str, dict[str, str]] = {
     "command": {

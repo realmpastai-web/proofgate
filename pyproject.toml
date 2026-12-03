@@ -27,7 +27,7 @@ dependencies = []
 proofgate = "proofgate.cli:main"
 
 [project.urls]
-Homepage = "https://sanfire.in/proof.html"
+Homepage = "https://sanfire.in/proofgate"
 Repository = "https://github.com/realmpastai-web/proofgate"
 Issues = "https://github.com/realmpastai-web/proofgate/issues"
 

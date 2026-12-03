@@ -2,7 +2,7 @@
 
 **Stop shipping AI changes you cannot re-prove.** ProofGate is the open-source release gate for agent and eval pipelines: four deterministic, fail-closed checks and a SHA-256 receipt you can verify later. The core is Python 3.10+ stdlib, AGPL-3.0, and local. Closed eval platforms that charge about $30K/yr sell the same job as a seat. ProofGate keeps the decision, the artifacts, and the hash on your machine and in your CI log.
 
-Built by [SanFire (OPC) Private Limited](https://sanfire.in/proof.html). Live proof & managed QA tiers: [sanfire.in/proof.html](https://sanfire.in/proof.html). Source: [github.com/realmpastai-web/proofgate](https://github.com/realmpastai-web/proofgate).
+Built by [SanFire (OPC) Private Limited](https://sanfire.in/proof.html). **Interactive simulator & Cloud/Managed tiers:** [sanfire.in/proofgate](https://sanfire.in/proofgate). Source: [github.com/realmpastai-web/proofgate](https://github.com/realmpastai-web/proofgate).
 
 ## 60-second quickstart
 
@@ -125,7 +125,7 @@ The engine in this repository outside `/ee` is [AGPL-3.0-or-later](LICENSE). Fil
 | Team | $249/mo | `/ee` commercial | SSO/SAML, RBAC, 7-year receipt archive, multi-reviewer sign-off |
 | Managed QA | $2,500+/mo | `/ee` commercial | Dedicated deployment, SLA, and SanFire's Cleaner + Confirmer QA desk for custom golden suites |
 
-Cloud Early Access and Managed Eval Sprint intake: [sanfire.in/proof.html](https://sanfire.in/proof.html) · [sanfire.in/contact.html](https://sanfire.in/contact.html) · `reachus@sanfire.in`.
+Interactive simulator, Cloud Early Access, and Managed Eval Sprint intake: [sanfire.in/proofgate](https://sanfire.in/proofgate) · `reachus@sanfire.in`.
 
 ## Development
 
